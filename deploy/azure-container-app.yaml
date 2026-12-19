@@ -1,0 +1,36 @@
+properties:
+  managedEnvironmentId: /subscriptions/SUB_ID/resourceGroups/rg-ai-platform/providers/Microsoft.App/managedEnvironments/env-rag
+  configuration:
+    ingress:
+      external: true
+      targetPort: 8000
+      transport: auto
+    secrets:
+      - name: database-url
+        value: "<POSTGRES_PGVECTOR_CONN_STR>"
+      - name: redis-url
+        value: "<AZURE_REDIS_CONN_STR>"
+  template:
+    containers:
+      - name: agentic-hybrid-rag
+        image: acrplatform.azurecr.io/agentic-hybrid-rag:latest
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+        env:
+          - name: STORAGE_BACKEND
+            value: pgvector
+          - name: CACHE_BACKEND
+            value: redis
+          - name: DATABASE_URL
+            secretRef: database-url
+          - name: REDIS_URL
+            secretRef: redis-url
+    scale:
+      minReplicas: 1
+      maxReplicas: 6
+      rules:
+        - name: http-scaling
+          http:
+            metadata:
+              concurrentRequests: "30"

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_identifier",
+    "query": "What does error code ERR-VC-4291 mean and which standby pool does it spill over to?",
+    "expected_doc": "vertexcloud_10k_fy2025",
+    "expected_terms": ["ERR-VC-4291", "KV-cache", "POOL-B2"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q02",
+    "category": "exact_identifier",
+    "query": "What triggers alert code ALERT-INV-308 in RetailPulse's RP-FORECAST-V4 system?",
+    "expected_doc": "retailpulse_10k_fy2025",
+    "expected_terms": ["ALERT-INV-308", "62%", "purchase orders"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q03",
+    "category": "exact_identifier",
+    "query": "What hardware condition does fault code FLT-H400-77C signal on Helios H400?",
+    "expected_doc": "helios_semi_fy2025",
+    "expected_terms": ["FLT-H400-77C", "87", "12%"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q04",
+    "category": "exact_identifier",
+    "query": "What is required under compliance standard REG-MED-404 for MedCore clinical recommendations?",
+    "expected_doc": "medcore_clinical_fy2025",
+    "expected_terms": ["REG-MED-404", "0.85", "citations"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q05",
+    "category": "exact_identifier",
+    "query": "Which driver package is required for multi-node collective AllReduce on Helios H400?",
+    "expected_doc": "helios_semi_fy2025",
+    "expected_terms": ["HLINK-SDK-5.4", "AllReduce", "8-GPU"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q06",
+    "category": "exact_identifier",
+    "query": "Under governance policy GOV-ML-07, what WAPE threshold mandates automated RCA?",
+    "expected_doc": "retailpulse_10k_fy2025",
+    "expected_terms": ["GOV-ML-07", "11.5%", "RCA"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q07",
+    "category": "factual",
+    "query": "What are VertexCloud's p95 TTFT and p99 end-to-end latency SLAs?",
+    "expected_doc": "vertexcloud_10k_fy2025",
+    "expected_terms": ["180 ms", "950 ms"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q08",
+    "category": "factual",
+    "query": "How much HBM3E memory and bandwidth does the Helios H400 accelerator provide?",
+    "expected_doc": "helios_semi_fy2025",
+    "expected_terms": ["141 GB", "4.8 TB/s"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q09",
+    "category": "factual",
+    "query": "When does MedCore's CODE-MED-902 alert trigger human radiologist fallback?",
+    "expected_doc": "medcore_clinical_fy2025",
+    "expected_terms": ["CODE-MED-902", "0.25", "radiologist"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q10",
+    "category": "factual",
+    "query": "How much did RetailPulse reduce promotional markdown waste after adding Prophet seasonality?",
+    "expected_doc": "retailpulse_10k_fy2025",
+    "expected_terms": ["14.2%", "Prophet"],
+    "expect_abstain": false
+  },
+  {
+    "id": "q11",
+    "category": "tool_calculation",
+    "query": "Calculate VertexCloud's FY2025 operating margin percentage from operating income and total revenue.",
+    "expected_doc": "vertexcloud_10k_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 18.0,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q12",
+    "category": "tool_calculation",
+    "query": "Calculate VertexCloud's year-over-year revenue growth rate from FY2024 to FY2025.",
+    "expected_doc": "vertexcloud_10k_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 23.27,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q13",
+    "category": "tool_calculation",
+    "query": "Calculate RetailPulse's FY2025 net profit margin percentage.",
+    "expected_doc": "retailpulse_10k_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 9.0,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q14",
+    "category": "tool_calculation",
+    "query": "Calculate Helios Semi's FY2025 operating margin percentage.",
+    "expected_doc": "helios_semi_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 36.0,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q15",
+    "category": "tool_calculation",
+    "query": "Calculate Helios Semi's year-over-year revenue growth percentage from FY2024 to FY2025.",
+    "expected_doc": "helios_semi_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 29.71,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q16",
+    "category": "tool_calculation",
+    "query": "Calculate MedCore's R&D intensity (R&D as a percentage of FY2025 revenue).",
+    "expected_doc": "medcore_clinical_fy2025",
+    "expected_tool": "financial_ratio_calculator",
+    "expected_numeric": 20.0,
+    "tolerance": 0.1,
+    "expect_abstain": false
+  },
+  {
+    "id": "q17",
+    "category": "abstention",
+    "query": "What was Tesla's Q3 2025 automotive gross margin in Europe?",
+    "expected_doc": null,
+    "expected_terms": [],
+    "expect_abstain": true
+  },
+  {
+    "id": "q18",
+    "category": "abstention",
+    "query": "What is the CEO salary of QuantumBiotech Labs in FY2025?",
+    "expected_doc": null,
+    "expected_terms": [],
+    "expect_abstain": true
+  }
+]
